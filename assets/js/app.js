@@ -1,0 +1,10 @@
+(()=>{const C=window.QUICO,$=s=>document.querySelectorAll(s);
+$('[data-mail]').forEach(a=>{a.textContent=C.email;a.href='mailto:'+C.email});
+$('[data-contact]').forEach(b=>b.onclick=()=>document.getElementById('contact').showModal());
+window.save=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+window.row=(list,blob,name,text)=>{const li=document.createElement('li'),b=document.createElement('button');li.textContent=(text||name)+' ';b.textContent='Download';b.onclick=()=>save(blob,name);li.append(b);document.getElementById(list).append(li)};
+if(!/^ca-pub-\d{16}$/.test(C.client)||/contact|privacy|terms/.test(location.pathname))return;
+const units=[...$('.ad')].filter(d=>C.slots[d.dataset.slot]);if(!units.length)return;
+document.documentElement.classList.add('ads');
+const s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+C.client;document.head.append(s);
+units.forEach(d=>{const i=document.createElement('ins');i.className='adsbygoogle';i.style.display='block';Object.assign(i.dataset,{adClient:C.client,adSlot:C.slots[d.dataset.slot],adFormat:'auto',fullWidthResponsive:'true'});d.append('Advertisement',i);(window.adsbygoogle=window.adsbygoogle||[]).push({})})})();
